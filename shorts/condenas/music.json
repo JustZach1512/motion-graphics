@@ -1,0 +1,18 @@
+{
+  "kit": "period",
+  "bpm": 120,
+  "length": 61.7,
+  "sections": [
+    {"style": "mystery", "from": 0.0, "to": 6.6},
+    {"style": "theme", "from": 6.6, "to": 15.6},
+    {"style": "stop", "from": 15.6},
+    {"style": "quiet", "from": 19.8, "to": 26.0},
+    {"style": "mystery", "from": 26.0, "to": 36.2},
+    {"style": "jaunty", "from": 36.2, "to": 47.8},
+    {"style": "quiet", "from": 47.8, "to": 51.8},
+    {"style": "stop", "from": 51.85},
+    {"style": "final", "from": 52.4, "to": 57.6},
+    {"style": "end", "at": 57.6}
+  ],
+  "comic": []
+}

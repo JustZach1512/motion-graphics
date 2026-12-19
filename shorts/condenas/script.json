@@ -1,0 +1,28 @@
+{
+  "title": "La baraja imposible",
+  "speakers": {
+    "N": {"engine": "kokoro", "voice": "em_santa", "lang": "es", "speed": 1.15, "pitch": 5.0},
+    "JUEZA": {"engine": "kokoro", "voice": "ef_dora", "lang": "es", "speed": 0.95, "pitch": -2.5},
+    "PIO": {"engine": "kokoro", "voice": "em_alex", "lang": "es", "speed": 1.15, "pitch": 3.0},
+    "MARTA": {"engine": "kokoro", "voice": "ef_dora", "lang": "es", "speed": 1.05, "pitch": 1.5}
+  },
+  "lines": [
+    {"id": "hook1", "who": "N", "text": "A Marta la condenaron a barajar cartas hasta que le saliera una baraja repetida.", "gap": 0.15},
+    {"id": "hook2", "who": "N", "text": "Parece fácil. Es imposible.", "gap": 0.3},
+    {"id": "why", "who": "N", "text": "Trabajaba de crupier en un casino, y hacía trampas: fingía barajar, pero dejaba las cartas igual.", "gap": 0.15},
+    {"id": "caught", "who": "N", "text": "Hasta que se la hizo a la jueza más temida del país: Doña Sentencia.", "gap": 0.25},
+    {"id": "judge", "who": "JUEZA", "text": "¿Le gusta barajar? Pues baraje hasta repetir una baraja. Y sin morirse.", "gap": 0.25},
+    {"id": "lawyer", "who": "N", "text": "Su abogado, Pío Recurso, se echó a reír.", "gap": 0.1},
+    {"id": "lawyer2", "who": "PIO", "text": "¡Tranquila! Son cincuenta y dos cartas. Antes de cenar estás fuera.", "gap": 0.25},
+    {"id": "fact1", "who": "N", "text": "Pero cincuenta y dos cartas se pueden ordenar de más formas que átomos tiene la Tierra.", "gap": 0.15},
+    {"id": "fact2", "who": "N", "text": "Si todos los humanos barajaran una vez por segundo desde el Big Bang, nadie habría repetido ni una.", "gap": 0.2},
+    {"id": "montage", "who": "N", "text": "Día uno. Año cien. Año diez mil. Los guardias la vigilaban, y ni una baraja repetida.", "gap": 0.2},
+    {"id": "judge2", "who": "JUEZA", "text": "¿Cansada, señora crupier?", "gap": 0.3},
+    {"id": "appeal", "who": "N", "text": "Hasta que Pío, por fin, ganó un recurso.", "gap": 0.1},
+    {"id": "pio", "who": "PIO", "text": "¡Buenas noticias! Ya puedes barajar como quieras.", "gap": 0.2},
+    {"id": "twist", "who": "N", "text": "Marta cogió las cartas, e hizo su truco de siempre. Barajó sin barajar.", "gap": 0.2},
+    {"id": "twist2", "who": "N", "text": "Baraja repetida. Diez mil años de condena, y salió en un segundo.", "gap": 0.3},
+    {"id": "judge3", "who": "JUEZA", "text": "Y no vuelva a pisar un casino.", "gap": 0.2},
+    {"id": "button", "who": "MARTA", "text": "Tranquila, señoría. Ahora soy abogada.", "gap": 0.9}
+  ]
+}

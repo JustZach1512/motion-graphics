@@ -19,12 +19,16 @@ for (let i = 0; i < WORDS.length; i++) {
 }
 GROUPS.forEach((g, i) => { const n = GROUPS[i + 1]; g.until = n && n.start - g.end < .45 ? n.start : g.end + .3; });
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// optional keyword highlight: a story sets window.KEYWORDS = ['baraja', ...] and those words show in yellow
+const nk = w => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const KEYS = new Set((window.KEYWORDS || []).map(nk));
+const keyed = text => text.split(' ').map(w => KEYS.has(nk(w)) ? `<tspan fill="#ffd23a">${esc(w)}</tspan>` : esc(w)).join(' ');
 function caption(t) {
   const g = GROUPS.find(g => t >= g.start - .02 && t < g.until); if (!g) return '';
   const p = clamp((t - g.start + .02) / .1), s = lerp(.82, 1, E.back(p));
   return `<g transform="translate(540 1330) scale(${s.toFixed(3)})">
     <text text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="96" fill="#000" opacity=".35" transform="translate(0 9)" stroke="#000" stroke-width="22" stroke-linejoin="round">${esc(g.text)}</text>
-    <text text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="96" fill="#fff" stroke="#000" stroke-width="20" stroke-linejoin="round" paint-order="stroke">${esc(g.text)}</text></g>`;
+    <text text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="96" fill="#fff" stroke="#000" stroke-width="20" stroke-linejoin="round" paint-order="stroke">${keyed(g.text)}</text></g>`;
 }
 // is this speaker mid-word at time t? (drives the talking mouth)
 export function talking(who, t) {

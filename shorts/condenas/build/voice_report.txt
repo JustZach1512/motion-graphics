@@ -1,0 +1,17 @@
+hook1    N       4.42s  heard 14/14 words  | A Marta la condenaron a barajar cartas hasta que le saliera una baraja repetida.
+hook2    N       1.64s  heard 4/4 words  | Parece fácil, es imposible.
+why      N       5.14s  heard 15/16 words  | Trabajaba de crupiel en un casino y hacía trampas, fingía barajar, pero dejaba las cartas igual.
+caught   N       3.37s  heard 12/14 words  | Hasta que se la hizo a la jue más temida del país dueña sentencia.
+judge    JUEZA   3.89s  heard 12/12 words  | Le gusta barajar, pues baraje hasta repetir una baraja, y sin morirse.
+lawyer   N       2.27s  heard 8/8 words  | Su abogado pío recurso se echó a reír.
+lawyer2  PIO     3.60s  heard 8/11 words  | Tranquila, son 52 cartas, antes de cenar estás fuera.
+fact1    N       4.65s  heard 13/16 words  | Pero 52 cartas se pueden ordenar de más formas que átomos tiene la Tierra.
+fact2    N       5.19s  heard 17/18 words  | Y todos los humanos barajaran una vez por segundo desde el Big Bang. Nadie habría repetido ni una.
+montage  N       4.39s  heard 15/16 words  | Y a uno, año cien, año diez mil, los guardias la vigilaban y ni una baraja repetida.
+judge2   JUEZA   1.64s  heard 3/3 words  | Cansada señora Crupier.
+appeal   N       2.08s  heard 8/8 words  | Hasta que Pío por fin ganó un recurso.
+pio      PIO     2.68s  heard 7/7 words  | Buenas noticias, ya puedes barajar como quieras.
+twist    N       3.83s  heard 12/13 words  | Marta cogi las cartas e hizo su truco de siempre, barajó sin barajar.
+twist2   N       3.54s  heard 12/12 words  | Baraja repetida, diez mil años de condena, y salió en un segundo.
+judge3   JUEZA   1.76s  heard 7/7 words  | Y no vuelva a pisar un casino.
+button   MARTA   2.28s  heard 5/5 words  | Tranquila, señoría, ahora soy abogada.

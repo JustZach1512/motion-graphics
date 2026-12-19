@@ -194,6 +194,12 @@ function makeHat(type, color, parent) {
     mesh(sphere(.5, 24, 16), w, { p: [0, .72, 0], s: [1, .8, 1], parent: g });
     mesh(sphere(.13, 14, 10), toon('#c0392b', { g: G3, emissive: '#5a0a0a' }), { p: [0, .6, .78], parent: g });
     mesh(new THREE.ConeGeometry(.06, .9, 8), toon('#ffffff', { g: G3, ol: .004 }), { p: [0, 1.05, .62], r: [-20, 0, 0], parent: g });
+  } else if (type === 'bun' || type === 'hair' || type === 'pony') {   // hair: a cap over the top of the head, plus a bun or a ponytail
+    const hm = toon(color, { g: G3, ol: .008 });
+    mesh(new THREE.SphereGeometry(.9, 40, 20, 0, Math.PI * 2, 0, Math.PI * .42), hm, { p: [0, .02, -.06], s: [1.03, 1, 1.06], r: [-14, 0, 0], parent: g });
+    if (type === 'hair') mesh(sphere(.42, 20, 12), hm, { p: [-.38, .7, .3], s: [1.3, .45, .9], r: [0, 0, 18], parent: g });
+    if (type === 'bun') mesh(sphere(.36, 24, 16), hm, { p: [0, .78, -.42], parent: g });
+    if (type === 'pony') { mesh(sphere(.2, 16, 10), toon('#c0392b', { g: G3 }), { p: [0, .3, -.92], parent: g }); mesh(new THREE.CapsuleGeometry(.2, .7, 6, 12), hm, { p: [0, -.25, -1.0], r: [12, 0, 0], parent: g }); }
   } else if (type === 'top') {
     mesh(cyl(.5, .5, 1.0, 40), m, { p: [0, .95, 0], parent: g });
     mesh(cyl(.82, .82, .05, 40), m, { p: [0, .45, 0], parent: g });
@@ -233,6 +239,11 @@ export const CAST = {
   ARTIST: { color: '#6b7a3a', outfit: 'army', hat: 'beret', hatColor: '#2a2a3a', mustache: '#2a1d14' },
   FARMER1: { color: '#5f8fc4', outfit: 'farmer', hat: 'beret', hatColor: '#1c1a22', mustache: '#3a2a20' },
   FARMER2: { color: '#d8c89a', outfit: 'vest', acc: '#3b6b3a', plaid: '#8a7a4a', hat: 'cap', hatColor: '#5a4a3a' },
+  JUEZA: { color: '#1c1a22', outfit: 'robe', hat: 'bun', hatColor: '#e9e4dc', glasses: true },
+  PIO: { color: '#6f8fc9', outfit: 'suit', acc: '#e8b13c', hat: 'hair', hatColor: '#3a2416' },
+  MARTA: { color: '#7a1f2a', outfit: 'vest', acc: '#1c1a22', hat: 'pony', hatColor: '#2a1a12' },
+  MARTA_PRESA: { color: '#e07a2a', outfit: 'overalls', hat: 'pony', hatColor: '#2a1a12' },
+  GUARD: { color: '#3b4a6b', outfit: 'suit', acc: '#c9a14a', hat: 'cap', hatColor: '#2a3550' },
   SPY: { color: '#c9b089', outfit: 'trench', hat: 'fedora', hatColor: '#3a3a3a' },
   NOBLE1: { color: '#5a7a4a', outfit: 'coat', hat: 'bicorne', hatColor: '#2a2a2a' },
   NOBLE2: { color: '#c9a0d0', outfit: 'suit', acc: '#e8b13c', hat: 'top', hatColor: '#3a2a4a' },
