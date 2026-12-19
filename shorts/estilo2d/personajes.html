@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#f3ead7}text{font-family:Montserrat,Arial,sans-serif;font-weight:900}</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="eyesN"><ellipse cx="-30" cy="0" rx="13" ry="17" fill="#1c1411"/><ellipse cx="30" cy="0" rx="13" ry="17" fill="#1c1411"/><circle cx="-26" cy="-6" r="4" fill="#fff"/><circle cx="34" cy="-6" r="4" fill="#fff"/></g>
+</defs>
+<rect width="1080" height="1920" fill="#f3ead7"/>
+<text x="540" y="120" text-anchor="middle" font-size="70" fill="#1c1411">ESTILO 2D · PERSONAJES</text>
+<text x="540" y="180" text-anchor="middle" font-size="28" fill="#7a6a55">cabeza redonda · cuerpo de judía · patas de palo · contorno de tinta</text>
+</svg><script>
+const INK='#1c1411';
+function FACE(eyes,mouth){
+ const E={n:`<use href="#eyesN" x="0" y="-20"/>`,happy:`<path d="M-48 -16 Q-30 -38 -12 -16 M12 -16 Q30 -38 48 -16" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>`,smug:`<path d="M-50 -22 L-12 -22 M12 -22 L50 -22" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-44 -20 A14 10 0 0 0 -18 -20Z M18 -20 A14 10 0 0 0 44 -20Z" fill="${INK}"/>`,wide:`<circle cx="-32" cy="-22" r="24" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="32" cy="-22" r="24" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="-30" cy="-20" r="9" fill="${INK}"/><circle cx="34" cy="-20" r="9" fill="${INK}"/>`}[eyes];
+ const Mo={smile:`<path d="M-30 30 Q0 56 30 30" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`,grin:`<path d="M-44 24 Q0 30 44 24 Q36 72 0 72 Q-36 72 -44 24Z" fill="#fff" stroke="${INK}" stroke-width="7"/>`,o:`<ellipse cx="0" cy="44" rx="14" ry="19" fill="${INK}"/>`,smirk:`<path d="M-26 40 Q8 48 34 24" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`,talk:`<path d="M-30 26 Q0 22 30 26 Q24 66 0 66 Q-24 66 -30 26Z" fill="${INK}"/><path d="M-14 56 Q0 46 14 56 Q0 64 -14 56Z" fill="#e8737d"/>`}[mouth];
+ return E+Mo;
+}
+
+function char(x,y,o){
+ const {body='#e07a2a',hair=null,hairC='#2a1a12',eyes='n',mouth='smile',arms='idle',acc='',sc=1,name=''}=o;
+ let g=`<g transform="translate(${x} ${y}) scale(${sc})">`;
+ g+=`<ellipse cx="0" cy="372" rx="95" ry="16" fill="#000" opacity=".12"/>`;
+ // legs
+ g+=`<path d="M-28 250 L-34 360 M28 250 L34 360" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><ellipse cx="-44" cy="364" rx="26" ry="10" fill="${INK}"/><ellipse cx="44" cy="364" rx="26" ry="10" fill="${INK}"/>`;
+ // arms
+ const A={idle:['M-70 140 Q-100 200 -92 250','M70 140 Q100 200 92 250'],wave:['M-70 140 Q-100 200 -92 250','M70 140 Q140 90 130 20'],hips:['M-70 140 L-120 190 L-72 220','M70 140 L120 190 L72 220'],shrug:['M-70 140 L-130 130 L-150 70','M70 140 L130 130 L150 70'],scared:['M-70 140 L-120 90 L-100 20','M70 140 L120 90 L100 20']}[arms];
+ g+=A.map(d=>`<path d="${d}" stroke="${INK}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+ // body
+ g+=`<path d="M-78 120 Q-90 260 -40 268 L40 268 Q90 260 78 120 Q60 70 0 70 Q-60 70 -78 120Z" fill="${body}" stroke="${INK}" stroke-width="8"/>${acc}`;
+ // head
+ g+=`<ellipse cx="0" cy="-20" rx="120" ry="112" fill="#fbf8f1" stroke="${INK}" stroke-width="8"/>`;
+ if(hair) g+=hair.replace(/C/g,hairC);
+ g+=FACE(eyes,mouth);
+ g+=`<ellipse cx="-70" cy="20" rx="16" ry="9" fill="#f2a7a0" opacity=".6"/><ellipse cx="70" cy="20" rx="16" ry="9" fill="#f2a7a0" opacity=".6"/>`;
+ g+=`</g><text x="${x}" y="${y+430*sc}" text-anchor="middle" font-size="40" fill="${INK}">${name}</text>`;
+ return g;
+}
+const H={
+ short:`<path d="M-118 -40 Q-120 -140 0 -134 Q120 -140 118 -40 Q80 -96 10 -84 Q-60 -110 -118 -40Z" fill="C" stroke="${INK}" stroke-width="7"/>`,
+ pony:`<path d="M-118 -40 Q-120 -140 0 -134 Q120 -140 118 -40 Q40 -110 -118 -40Z" fill="C" stroke="${INK}" stroke-width="7"/><path d="M100 -90 Q190 -60 160 60 Q150 0 110 -40Z" fill="C" stroke="${INK}" stroke-width="7"/><circle cx="108" cy="-84" r="12" fill="#e0453a" stroke="${INK}" stroke-width="5"/>`,
+ cap:`<path d="M-116 -50 Q-110 -150 0 -146 Q110 -150 116 -50Z" fill="C" stroke="${INK}" stroke-width="7"/><path d="M40 -60 Q150 -70 190 -40 Q120 -36 40 -46Z" fill="C" stroke="${INK}" stroke-width="7"/>`,
+ bald:`<path d="M-120 -10 Q-140 -60 -108 -78 M120 -10 Q140 -60 108 -78" stroke="#bbb" stroke-width="18" fill="none" stroke-linecap="round"/>`,
+};
+let out='';
+out+=char(270,420,{body:'#3d7fc4',hair:H.short,eyes:'n',mouth:'smile',arms:'wave',name:'Leo · protagonista'});
+out+=char(810,420,{body:'#d9534f',hair:H.pony,hairC:'#6a3a1e',eyes:'happy',mouth:'grin',arms:'hips',name:'Nora · amiga'});
+out+=char(270,1060,{body:'#5a8f4a',hair:H.cap,hairC:'#e8b13c',eyes:'smug',mouth:'smirk',arms:'shrug',name:'Tito · el listillo'});
+out+=char(810,1060,{body:'#7a5aa0',hair:H.bald,eyes:'wide',mouth:'o',arms:'scared',name:'Don Ramón · vecino'});
+// expressions strip
+out+=`<text x="540" y="1570" text-anchor="middle" font-size="44" fill="${INK}">EXPRESIONES</text>`;
+[['n','smile'],['happy','grin'],['smug','smirk'],['wide','o'],['n','talk']].forEach(([e,m],i)=>{const x=140+i*200;out+=`<g transform="translate(${x} 1720) scale(.62)"><ellipse cx="0" cy="-20" rx="120" ry="112" fill="#fbf8f1" stroke="${INK}" stroke-width="10"/></g>`;
+ out+=`<g transform="translate(${x} 1720) scale(.62)">${FACE(e,m)}</g>`;});
+document.getElementById('s').insertAdjacentHTML('beforeend',out);
+</script></body></html>
