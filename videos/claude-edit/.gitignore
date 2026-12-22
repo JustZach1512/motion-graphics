@@ -1,0 +1,7 @@
+fonts/
+cache/
+__pycache__/
+*.so
+*.mp4
+*.m4a
+*.png
