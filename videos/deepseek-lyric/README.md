@@ -1,6 +1,6 @@
 # They call me DEEPSEEK
 
-A 20.5 s lyric video (1058x1382, 30 fps) drawn in code: the DeepSeek whale as a hand-drawn character with 14 faces, and lyrics that swap font every 5 frames. No footage and no image assets. The song is not in this repository.
+A 20.5 s lyric video (1058x1382, 30 fps) drawn in code: the DeepSeek whale as a hand-drawn character with 13 facial expressions, and lyrics that swap font every 5 frames. No footage and no image assets. The song is not in this repository.
 
 ```bash
 node fetch-fonts.mjs                                   # once: builds fonts.css from Google Fonts
