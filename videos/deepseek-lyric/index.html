@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>They call me DEEPSEEK</title>
+<link rel="stylesheet" href="fonts.css">
+<style>html,body{margin:0;background:#FCFCFC}canvas{display:block}body.preview{background:#15161c;display:grid;place-items:center;min-height:100vh}body.preview canvas{height:min(92vh,121vw);width:auto;border-radius:10px}</style></head>
+<body><canvas id="c"></canvas>
+<script src="vox.js"></script><script src="whale.js"></script><script src="type.js"></script><script src="scene.js"></script>
+<script>
+// index.html          -> live preview (add ?audio=song.mp4 to hear the track, space = pause, arrows = step)
+// index.html?render   -> bare canvas for render.mjs
+const q = new URLSearchParams(location.search), render = q.has('render');
+setScale(+q.get('k') || (render ? 1 : 2));
+window.ready = Promise.all([...document.fonts].map(f => f.load())).then(() => document.fonts.ready).then(() => { seek(0); return true; });
+if (!render) {
+  document.body.className = 'preview';
+  const a = q.get('audio') ? new Audio(q.get('audio')) : null; let t = 0, on = !a, last = performance.now();
+  addEventListener('keydown', e => { if (e.key === ' ') { on = !on; if (a) on ? a.play() : a.pause(); e.preventDefault(); } if (e.key === 'ArrowRight') { t += 1 / 30; on = false; } if (e.key === 'ArrowLeft') { t = Math.max(0, t - 1 / 30); on = false; } });
+  addEventListener('click', () => { on = !on; if (a) on ? a.play() : a.pause(); });
+  ready.then(() => (function loop(n) { if (on) t = a ? a.currentTime : (t + (n - last) / 1000) % VIDEO.duration; last = n; seek(t); requestAnimationFrame(loop); })(performance.now()));
+}
+</script></body></html>
