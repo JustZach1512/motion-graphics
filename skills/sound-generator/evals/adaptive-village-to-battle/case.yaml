@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: adaptive-village-to-battle
+expected_outcome: |
+  Looping village music and a matching battle layer or piece at the same tempo and key, with stems or versions that can be cross-faded, plus short instructions for switching between them in Roblox.

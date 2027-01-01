@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: says-no-to-voices
+expected_outcome: |
+  Claude says plainly that this skill cannot make speech, does not deliver a fake, and offers something useful: a voice tool or recording for the line, and a generated ambience, stinger or music for the intro.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: water-splash-spanish
+expected_outcome: |
+  Several different takes of a water splash in a format a game can use, made with the engine, with a page to listen and choose. Claude answers in Spanish, suggests a take, and does not claim to have heard it.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: logo-slam-at-exact-time
+expected_outcome: |
+  One layered sound whose tension ends at 1.8 s, whose hit lands at 1.8 s and whose sparkle follows, delivered as a file that starts at 0:00 of the animation.
