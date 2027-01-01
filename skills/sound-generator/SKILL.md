@@ -1,84 +1,107 @@
 ---
 name: sound-generator
-description: Create original sound effects and video-game music from a description, synthesized from scratch with a physics-based Python engine (no recordings, no ElevenLabs, no API key, no credits). Makes water splashes, rain, thunder, fire, whooshes, impacts, explosions, risers, clicks, pops, typing, footsteps, doors, glass, swords, magic, lasers, engines, ambiences and seamless game music loops with stems, then delivers several takes as WAV/MP3/OGG with a page to listen and choose. Use it whenever someone asks to make, generate, design or invent a sound, SFX, foley, ambience, jingle, notification, loop, soundtrack or game music, wants sounds for a game (Roblox, Unity, Godot) or a video, says a sound is too robotic or sounds like cheap beeps, or asks in Spanish for "hazme un sonido", "genera un efecto de sonido", "música para mi juego", "sonido de agua". Not for speech, singing or voice cloning.
+description: Generate realistic sound effects and video-game music from a text description with an open neural model (Stable Audio 3) that runs on this computer. Same kind of technology as ElevenLabs sound effects, but free, with no account, API key or credits. Makes water splashes, rain, thunder, fire, footsteps, doors, glass, swords, explosions, monsters, animals, engines, magic, lasers, whooshes, impacts, risers, clicks, UI sounds, ambiences, seamless loops and instrumental tracks. Generates many takes, listens to them with a second network and delivers the best as WAV/MP3/OGG. Use it whenever someone asks to make, generate or design a sound, SFX, foley, ambience, jingle, loop, soundtrack or game music, needs sounds for a game (Roblox, Unity, Godot) or a video, says a sound feels fake or robotic, or asks in Spanish for "hazme un sonido", "efecto de sonido", "música para mi juego". Not for speech, singing or voice cloning.
 ---
 
 # Sound generator
 
-You design sounds; the engine in `engine/` plays the physics. Every sound is built the way the real one is: something is struck, torn, bubbled or blown, inside a place, in front of a microphone.
+You write the description. A neural network trained on 1.3 million real recordings performs it, many times. A second network listens to every take and keeps the best. Powered by Stability AI.
 
-**You cannot hear.** So never say a sound "sounds good" or "sounds real". Measure it, look at its picture, ask the independent ear, then let the user listen and decide. The user's ears win over every number here.
-
-## What it cannot do
-Say so plainly before making anything, and offer the alternative:
-- **Speech, singing, shouting, crowds, laughter**: not possible here. Needs a voice tool or a recording.
-- **Cats, dogs, horses, monsters, squeaky hinges**: tried and failed the listening test. Use a real recording (the `sound-effects` skill in this repo has a CC0 library and search links). Birds and crickets do work.
-- **Music that passes for live musicians**: the instruments are good small simulations, not an orchestra on tape. Chiptune, synthwave, ambient, mallets, plucked strings and percussion are the strong side.
+**You cannot hear.** Never say a sound "sounds good" or "sounds real". Report what the listening network says, suggest a take, and let the user's ears decide. They win over every number here.
 
 ## Set up (once per project)
 ```
 python3 -m venv .sound-generator
-.sound-generator/bin/pip install numpy scipy matplotlib
-.sound-generator/bin/pip install ai-edge-litert      # optional: the independent ear
+.sound-generator/bin/pip install numpy scipy matplotlib "ai-edge-litert>=2.2.0" sentencepiece onnxruntime
 ```
-ffmpeg is needed for MP3, OGG and for reading audio files; without it you still get WAV. Below, `sfx` means `.sound-generator/bin/python <this skill>/scripts/sfx.py`.
+Python 3.11 or newer; ffmpeg for MP3 and OGG. Below, `sfx` means `.sound-generator/bin/python <this skill>/scripts/sfx.py`.
+
+Then run `sfx setup`, in the background or with a long timeout: it downloads 2.9 GB of open models, once (1.4 GB with `--model small`). Tell the user before you start. After that a sound takes about 20 seconds and a loop of music about a minute on four cores. If a download or an install fails, read `references/setup.md`: it has the cause, the hosts a cloud session must allow, and the fallback.
 
 ## Workflow
-1. **Work out the moment, not just the noun.** What makes the sound, how big, how hard, how far, where, how long, and what it is for (frame-exact video hit, game event that repeats, background loop). Fill gaps with sensible defaults and say what you assumed. Ask only if the answer would change the whole thing.
-2. **Pick the shortest road.**
-   - One thing happens → `sfx make NAME key=value ...`. Search with `sfx list water`, see controls with `sfx info splash`.
-   - Several things happen → a layered recipe, `sfx mix recipe.json`.
-   - Nothing fits → write it: read `references/build-your-own.md`, then `sfx run my_sound.py` (`examples/robot_hand.py`).
-   - Music → `sfx music STYLE`, or compose it yourself: read `references/music.md`.
-3. **Make 4 takes** (the default). Every seed is a different performance, as four recordings would be.
-4. **Read the report and look at `picture.png`.** Fix what it shows (next section), change one thing, render again. Two or three rounds is normal; more than that means the recipe is wrong, not the numbers.
-5. **Deliver** the audio and `listen.html` (send both; the page plays offline on a phone and lets them copy their choice). Use `--lang es` when you are talking in Spanish. Say what you made in one or two sentences, name the take you would start with and why, and ask which one they prefer.
-6. **Revise with their words** using the table below. Keep the seed they liked: `--seed N --takes 1`.
+1. **Work out the moment, not just the noun.** What makes the sound, how big, how many times, where, how long, and what it is for (a hit on an exact frame, a game event that repeats, a background). Fill gaps with sensible defaults and say what you assumed. Ask only if the answer would change everything.
+2. **Write the description in English**, whatever language the user speaks: the model only understands English. `sfx ideas water` lists descriptions that were tested; adapt the nearest one.
+3. **Generate**:
+   ```
+   sfx sound "A stone drops into calm water, one short plop with a few droplets, close microphone" --seconds 3
+   ```
+4. **Read the report, look at `picture.png`**, and fix the description if the ear hears something else. Two or three rounds is normal.
+5. **Deliver the audio files themselves** in the conversation, with the file-sending tool if there is one, otherwise with their paths. Do not build a web page or a player for them. Send two to four takes, name the one you would start with and why, and ask which one they prefer.
+6. **Revise with their words** (table below). To keep a take they liked and change it a little, start from it: `--like take.wav --change 0.4`.
+
+## Writing the description
+One or two plain sentences: **what makes the sound + what it does and how many times + its character + where the microphone is.**
+
+| Weak | Strong |
+|---|---|
+| water splash | A person jumps into a lake, one deep splash with spray and droplets falling back, close stereo recording outdoors |
+| sword | Two steel swords clash once, bright metallic ring with fast decay, close recording, film foley |
+| click | One computer mouse click, short crisp plastic click, close dry recording |
+| magic | Magic spell, shimmering chimes swirl and burst into sparkles, fantasy video game |
+
+- Say **one**, **once** or **twice** when the number matters, and name the place (*dry studio, stone hallway, outdoors*): it decides the echo.
+- One event per sound. For a sequence or several things at once, make them apart and layer them (see *Exact times*).
+- No names of films, games, artists or brands: describe the sound instead.
+- More advice and what the experiments showed: `references/prompts.md`.
+
+## Options that matter
+| Option | Use it for |
+|---|---|
+| `--one` | a single hit, click, step or clash. The skill generates runs of them, cuts each one out and keeps the cleanest |
+| `--seconds 3` | the longest it may be. Short is better for effects; the skill generates extra and trims |
+| `--loop` | rain, wind, engines, rooms, crowds: a background that repeats with no seam. It may last a little more or less than asked, to close well |
+| `--takes 5` | how many to keep (3 by default). For things that repeat in a game, ask for 4 to 6 |
+| `--tries 20` | how many to generate before choosing (6 by default). Raise it when the results are close but not there |
+| `--hit-at 1.8` | puts the loudest moment exactly at 1.8 s of the file |
+| `--like FILE --change 0.5` | keep the timing of an existing sound and give it a new one. 0.3 a touch, 0.8 only the idea |
+| `--like FILE --redo 1.2,2.0` | rewrite only that part of a file |
+| `--model small` | four times faster and lighter, less faithful to the description. The default picks the large one when the computer can carry it |
+| `--seed 50` | a different batch |
+| `--formats ogg` | Roblox, Unity and Godot |
 
 ## Reading the report
-- **`tell:`** lines name things that make a listener think "a computer made that". Fix every one or explain why it is intended.
-- **`independent ear`** is a small classifier trained on two million real clips that was never told what you tried. Real recordings usually score 0.3-0.9 on their own label. If it hears your target, good. If it says *Synthesizer*, *Beep* or *Sine wave* for something physical, redo it. It is weak on sounds under 0.3 s, single footsteps and invented sounds: there, trust the picture. For real clicks it often hears nothing.
-- **Phones**: if `mid` and `presence` are both below -24 dB, most of the audience will hear silence. Raise `hard`, `bright` or `grit`.
-- **Picture**: real sounds are brightest at the loudest instant and lose their highs first, have grain instead of smooth bands, and never show perfectly flat horizontal lines or solid black gaps between events. A lone bright vertical line late in the tail is a stray click: change the seed.
+- **match**: how close the take is to the description, from a network that learned to connect sounds with words. Real recordings get 0.3 to 0.6 with their own description. Under 0.25, or *many other words fit it better*, means it is something else: rewrite the description.
+- **hears**: what it would call the sound. Trust this line most. If you asked for a splash and it hears *rocks falling*, so will the user.
+- **quality**: the score people would probably give to the recording, from 1 to 10. Real game recordings average 6.8; real wind, thunder and fire only 5 to 5.5, because they are noise. For anything else, under 6 usually means hiss, distortion or a muffled take: generate more.
+- **warning**: a measured defect (cut off, distorted, one-sided). Fix it or explain it.
+- **picture**: time goes right, pitch goes up, brightness is loudness. A single hit should be one bright column that fades, highs first. An even carpet where you expected a hit is noise.
 
-## Turning words into settings
+## Turning words into changes
 | They say | Do |
 |---|---|
-| bigger, heavier / más grande, con más peso | `size` up, `weight` up, `pitch=-3` |
-| smaller, cuter / más pequeño | `size` down, `pitch=4` |
-| closer, drier, more intimate / más cerca, más seco | `distance` down, `space=desk` or `booth`, `wet=-6` |
-| farther, epic, in a cave / más lejos, épico | `distance` up, `space=hall`, `cinema`, `canyon`, `cave` |
-| softer, more elegant / más suave | `hard`, `bright`, `force` down, `tone=-4` |
-| more punch / con más golpe | `hard` up, `grit=0.3`, layer a `punch` or `impact` 6 dB lower |
-| robotic, fake / suena a robot, artificial | add a second layer, more takes, a real `space`; see the lessons in `build-your-own.md` |
-| louder / más fuerte | `--lufs -14` (a limiter keeps it clean) |
+| bigger, heavier / más grande, con más peso | *huge, heavy, deep*; layer a low `boom` 8 dB under it |
+| closer, drier / más cerca, más seco | *close microphone, dry studio recording, no reverb* |
+| farther, epic, in a cave / más lejos, épico | *distant, echoing in a large cave*; or *cinematic, huge reverb tail* |
+| softer, cuter / más suave, más tierno | *soft, gentle, small, rounded* |
+| more like a game / más de videojuego | *video game sound effect, punchy, clean* |
+| it sounds fake, robotic / suena falso | describe a real object and a real microphone instead of an effect; raise `--tries`; check that the large model is being used |
+| almost, but shorter / casi, pero más corto | `--one`, or a smaller `--seconds` |
 
-Every sound also takes `space`, `distance`, `wet`, `pitch`, `tone`, `grit`, `width`, `backwards`.
-
-## Layered recipes
-Real designers stack three to five sounds with different jobs: a body, an attack, a movement, a detail, a tail.
+## Exact times: several sounds in one file
+For a logo, a cutscene or a combo, write a recipe and run `sfx mix recipe.json`:
 ```json
 {"name": "logo-hit", "layers": [
-  {"sound": "riser",  "at": 1.6, "align": "end",  "db": -5,  "set": {"dur": 1.6}},
-  {"sound": "impact", "at": 1.6,                  "db": 0,   "set": {"made_of": "metal"}},
-  {"sound": "magic",  "at": 1.7,                  "db": -13, "set": {"dur": 1.4}}]}
+  {"prompt": "riser",         "at": 1.8, "align": "end",  "db": -6, "seconds": 1.8},
+  {"prompt": "hit-cinematic", "at": 1.8, "align": "peak", "db": 0},
+  {"prompt": "sparkle",       "at": 1.85, "db": -12, "seconds": 2}]}
 ```
-(`examples/logo-hit.json`, with the hit at 1.8 s.) `align: "end"` makes a riser finish exactly at `at`; `align: "peak"` puts a whoosh's loudest moment there. Layers can also be `{"file": "voice.wav"}` or `{"run": "my_sound.py"}`. Keep one layer clearly in front (0 dB) and the rest 5-15 dB under it: equal layers blur into mush. A `"space"` on the whole recipe glues the layers into one place. Times are exact from the start of the file, so a recipe can be dropped at 0:00 of an animation.
+`prompt` is a description or a name from `sfx ideas`. `align: "end"` makes a layer finish exactly at `at`; `"peak"` puts its loudest moment there. Times count from the start of the file, so it can be dropped at 0:00. Layers can also be `{"file": "voice.wav"}`. Keep one layer clearly in front (0 dB) and the rest 5 to 15 dB lower: equal layers turn to mush.
 
-## Game music
-`sfx music adventure --bars 16 --stems` writes a tune (a motif that returns, an answer, a landing), plays it on simulated instruments and exports a loop whose last echo wraps into its first bar.
-- Styles: adventure, battle, boss, village, menu, shop, dungeon, horror, chiptune, synthwave, space, puzzle, racing. Controls: `--bpm`, `--key Am`, `--energy 0..1`, `--seed` (a different tune), `--ending`.
-- **Adaptive music**: stems are sample-aligned. Start them together and fade by danger: `pads` + `arp` for calm, add `bass` + `melody` when moving, add `drums` and the rest for combat.
-- Signals: `sfx stinger victory|defeat|item|level_complete|danger|secret`.
-- For a tune made for *this* game, write the score yourself: `sfx music village --write-score theme.json`, edit the notes and chords, `sfx music --score theme.json`. That beats trying random seeds. See `references/music.md`.
-- `examples/theme-village.json` and `examples/theme-battle.json` are one tune written by hand in two moods, with the same tempo and bars, so a game can swap them on any bar line. Copy that idea.
+## Music
+```
+sfx music "Genre: Folk, a warm cosy village theme for a fantasy video game, Instruments: acoustic guitar, flute, light strings, gentle and nostalgic, 96 BPM" --seconds 40 --loop
+```
+Say genre, instruments, mood and **BPM** (it follows the tempo exactly). `--loop` finds the bar where the music can turn back on itself and cuts there. `sfx ideas` lists 20 tested game themes. To keep a melody of your own, to match a calm and a combat version of the same tune, or for separate stems, read `references/music.md`.
+
+## Limits. Say them before making anything
+- **No intelligible speech or singing.** It can do crowds, groans and roars, not words. For a line of dialogue the user needs a voice tool or a recording.
+- **No exact notes, keys or logos of famous sounds.** For a precise melody use `sfx tune` and then `--like` (`references/music.md`).
+- Plain interface beeps can come out better from the exact tools: `sfx list`, `sfx make NAME`, `references/catalog.md`. For everything else those sound more synthetic, so do not use them in place of the model without telling the user.
 
 ## Delivering for a job
-- **Video**: one-shots start within 2 ms of the file start, so place them on the exact frame. Risers end on their last sample: align the end with the cut. To score a whole video, `sfx kit --out my-kit` writes a set whose `manifest.json` works with this repo's `sound-effects` skill (`sound_pass.py --manifest my-kit/manifest.json`). That skill normally forbids synthesized audio because most of it is beeps; only mix the two when the user asked for generated sounds.
-- **Games**: give 3-5 takes of anything that repeats (steps, hits, clicks) and have the game pick one at random with a little pitch change; a single repeated file is the quickest way to sound cheap. `--formats ogg` for Roblox, Godot and Unity. Anything marked `[loop]` loops perfectly as a file: MP3 adds a gap, so ship loops as OGG or WAV.
-- **Rights**: nothing here contains a recording or a sample, so there is no third-party licence to clear. `recipe.json` records exactly how each file was made.
+- **Games**: give 4 to 6 takes of anything that repeats and have the game pick one at random with a little pitch change. Ship loops as OGG or WAV: MP3 adds a gap.
+- **Video**: one-shots start on the first milliseconds of the file. `sfx kit --out my-kit` makes a whole set with the manifest that the `sound-effects` skill of this repo uses to score a video.
+- **Rights**: the results belong to the user, also to sell, under a million dollars of yearly revenue. Commercial use asks for a free registration (stability.ai/community-license), and shops that ask about AI content, such as Steam, should be told. Details in `references/setup.md`.
 
 ## Report to the user
-What you made, the take you suggest first, what you assumed, and what you could not verify (you did not hear it). If the ear did not recognise it, say that too. Never describe a measurement as if it were listening.
-
-`scripts/selftest.py` checks every sound, style and loop after you change the engine.
+In their language: what you made, the take you suggest first, what you assumed, what the listening network heard, and that you have not heard it yourself. If it did not recognise the sound, say so.

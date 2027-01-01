@@ -1,4 +1,6 @@
-# Building a sound that is not in the catalogue
+# Building a sound by hand, with physics
+
+This is the exact toolbox, for when a description is not enough: a sound that must follow given numbers, a precise rhythm, a tone at a given pitch, or a computer where the neural model cannot be installed. For anything that should pass for a recording, `sfx sound` is the better tool. Both can be combined: build the timing here, then `sfx sound "..." --like mine.wav --change 0.5`.
 
 Contents: [the idea](#the-idea) · [lessons that cost hours](#lessons-that-cost-hours) · [template](#template) · [toolbox](#toolbox) · [physics you can steal](#physics-you-can-steal) · [worked example](#worked-example) · [when it still sounds fake](#when-it-still-sounds-fake)
 
@@ -26,14 +28,14 @@ Each of these was measured against real recordings while building this engine. T
 ```python
 from engine import *
 
-OPTIONS = {'space': 'room', 'distance': 0.4, 'floor': -58, 'want': ('Door', 'Knock')}   # add 'loop': True for beds
+OPTIONS = {'space': 'room', 'distance': 0.4, 'floor': -58, 'about': 'knocking on a wooden door'}   # add 'loop': True for beds
 
 def build(rng, size=0.5, dur=0.8):            # every parameter becomes key=value on the command line
     hit = strike(rng, body(rng, 'wood', 'shell', 140, 80, 2.6), 0.6)
     air = paint2(rng, n_of(dur), lambda t, f: np.exp(-np.maximum(t, 0) / .1) * (t > 0) * ridge(f, 900), shimmer=.5)
     return mix((hit, 0, 0), (air / np.abs(air).max(), 0, -12))
 ```
-Run it with `sfx run my_sound.py size=0.8`. `want` lists AudioSet labels the ear should hear (*Door, Glass, Water, Whoosh, swoosh, swish...*). Always use the `rng` you are given: that is what makes takes differ and seeds repeat.
+Run it with `sfx run my_sound.py size=0.8`. `about` is what the listening network should hear. Always use the `rng` you are given: that is what makes takes differ and seeds repeat.
 
 ## Toolbox
 48 kHz, mono `(n,)` or stereo `(n, 2)`, times in seconds, levels in dB. Read the docstrings in `engine/dsp.py` and `engine/bodies.py` for every argument.
@@ -75,7 +77,7 @@ A suitcase landing on a hall floor: a heavy soft body, a hard corner, its conten
 ```python
 from engine import *
 
-OPTIONS = {'space': 'corridor', 'distance': 1.2, 'floor': -60, 'want': ('Thump, thud', 'Door')}
+OPTIONS = {'space': 'corridor', 'distance': 1.2, 'floor': -60, 'about': 'a suitcase dropped on a floor, heavy thud'}
 
 def build(rng, weight=0.7):
     shell = strike(rng, body(rng, 'plastic', 'shell', 170, 70, 1.6), .5, click=.3, bounces=2, gap=.11)

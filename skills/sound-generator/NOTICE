@@ -1,0 +1,31 @@
+sound-generator
+===============
+
+Powered by Stability AI.
+
+This skill contains no model weights. On first use it downloads them from their authors, and their terms apply to you:
+
+1. Stable Audio 3 (the voice). Downloaded from huggingface.co/stabilityai/stable-audio-3-optimized.
+   "This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved"
+   Full text: licenses/STABILITY-AI-COMMUNITY-LICENSE.md. In short: free, also to earn money with, while you make less than
+   1,000,000 US dollars a year; if you use it commercially, register for free at https://stability.ai/community-license.
+   The sounds you generate are yours. They may not be used to train a foundational generative model.
+
+2. T5Gemma (reads the description). Downloaded with the above.
+   Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms.
+   Full text: licenses/GEMMA-TERMS-OF-USE.md.
+
+3. CLAP, laion/clap-htsat-unfused (listens to the results). Downloaded from huggingface.co/Xenova/clap-htsat-unfused.
+   Apache License 2.0, LAION.
+
+Inside this skill:
+
+4. engine/neural.py is adapted from github.com/Stability-AI/stable-audio-3 (optimized/tflite): MIT License, Copyright (c) 2026
+   Stability AI, licenses/stable-audio-3-code-MIT.txt. Changes: reduced to one file, same results for the same seed,
+   plus seamless loops and a different downloader.
+
+5. engine/judge.json is a list of 512 numbers that predicts how people would rate a recording. It was fitted for this skill on
+   sounds (some of them made with Stable Audio 3) scored by Audiobox Aesthetics, Meta Platforms, CC-BY 4.0,
+   github.com/facebookresearch/audiobox-aesthetics. It cannot generate anything.
+
+Everything else is the work of this project, MIT License.

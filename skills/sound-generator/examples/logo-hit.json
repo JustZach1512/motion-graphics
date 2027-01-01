@@ -1,4 +1,27 @@
-{"name": "logo-hit", "about": "Tension that stops at 1.8 s, a metal hit on that frame, sparkles after it", "layers": [
-  {"sound": "riser",  "at": 1.8, "align": "end", "db": -5,  "set": {"dur": 1.7}},
-  {"sound": "impact", "at": 1.8,                 "db": 0,   "set": {"made_of": "metal", "hard": 0.65, "weight": 0.5}},
-  {"sound": "magic",  "at": 1.9,                 "db": -11, "set": {"dur": 1.4, "density": 0.4}}]}
+{
+ "name": "logo-hit",
+ "about": "logo animation: tension, the hit at 1.8 s, sparkles",
+ "layers": [
+  {
+   "prompt": "riser",
+   "at": 1.8,
+   "align": "end",
+   "db": -7,
+   "seconds": 1.8,
+   "fade_in": 0.4
+  },
+  {
+   "prompt": "hit-cinematic",
+   "at": 1.8,
+   "align": "peak",
+   "db": 0,
+   "seconds": 3
+  },
+  {
+   "prompt": "sparkle",
+   "at": 1.85,
+   "db": -13,
+   "seconds": 2.5
+  }
+ ]
+}

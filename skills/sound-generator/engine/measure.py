@@ -50,7 +50,7 @@ def tells(x, loop=False, music=False):
     if q['line_energy'] > 0.93 and q['frozen_lines'] > 0.6 and q['active_s'] > 0.12 and not music:
         w.append('a bare tone carries everything: strike a body() instead of an oscillator, or add contact noise and a place')
     if abs(q['stereo_match']) > 0.9995 and q['active_s'] > 0.15 and not music:
-        w.append('identical left and right: give it width or put it in a space')
+        w.append('mono, left and right are identical: right for a sound placed in 3D in a game; otherwise give it width or a place')
     if q['stereo_match'] < -0.35:
         w.append('left and right cancel each other: it will vanish on a phone. Lower width')
     if not music and max(q['mid_db'], q['presence_db']) < -24:

@@ -3,7 +3,7 @@
 from engine import *
 from engine.sounds.machines import servo
 
-OPTIONS = {'space': 'studio', 'distance': 0.5, 'floor': -58, 'want': ('Mechanisms', 'Clang', 'Tools', 'Chink, clink')}
+OPTIONS = {'space': 'studio', 'distance': 0.5, 'floor': -58, 'about': 'a small robot hand closing, servo motors and clicks'}
 
 
 def build(rng, dur=0.7, fingers=4):

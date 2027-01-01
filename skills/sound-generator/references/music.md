@@ -1,10 +1,34 @@
-# Composing game music
+# Game music
 
-Contents: [two ways](#two-ways-to-work) · [the score](#the-score) · [instruments](#instruments) · [drums](#drums) · [writing a tune people remember](#writing-a-tune-people-remember) · [recipes by situation](#recipes-by-situation) · [adaptive music](#adaptive-music) · [checking](#checking)
+Contents: [by description](#music-by-description) · [loops](#loops) · [calm and combat](#calm-and-combat) · [your own melody](#your-own-melody-played-by-real-sounding-instruments) · [the score](#the-score) · [instruments](#instruments) · [drums](#drums) · [writing a tune people remember](#writing-a-tune-people-remember) · [recipes by situation](#recipes-by-situation) · [checking](#checking)
 
-## Two ways to work
-- **Fast**: `sfx music battle --takes 3` composes three different pieces. Good for a first direction.
-- **Made for the game**: start from a style, then rewrite it. `sfx music battle --write-score boss.json`, edit, `sfx music --score boss.json --stems`. You know harmony and melody: use it. A tune you wrote with the game in mind will beat any random seed.
+## Music by description
+```
+sfx music "Genre: Orchestral, an intense battle theme for a fantasy video game, Instruments: driving strings, brass, taiko drums, heroic and urgent, 150 BPM" --seconds 40 --loop
+```
+The model was trained on a music library whose tracks are labelled, so these labels work inside the sentence: `Genre: Folk, Genre: Orchestral` (several are fine), `Instruments: flute, harp`, and the tempo as `96 BPM`. Then say the scene, the mood and the energy in plain words. It answers well to production words too: *warm analog tape, close-miked, wide cinematic hall, lo-fi, polished*.
+- The tempo is exact: in 76 test pieces the measured tempo was the requested one within 0.15 %.
+- It is always instrumental. Sometimes it adds wordless voices; if they bother, name only instruments and use another `--seed`.
+- `sfx ideas` lists the game themes that were tested (village, battle, boss, exploration, dungeon, simulator, obby, chiptune, lofi, horror, racing, cyberpunk, tavern, desert, snow, puzzle, menu, shop, stealth, victory).
+- The large model writes more coherent pieces, up to 6 minutes; the small one stops at 2.
+
+## Loops
+`--loop` generates a longer piece, compares every beat with the music some bars later, and cuts where both match best, on the bar. The report says how many bars it kept. Without a BPM there are no bars to cut on, so always give one. `--bars 16` forces the length. Ship loops as OGG or WAV.
+
+## Calm and combat
+Two ways to change mood without the player noticing the cut:
+1. **Same tune, two arrangements** (best). Make the calm version from a score (next section) and the combat version from the same score with another description and the same `--bpm`. Both files have exactly the same length, so the game starts them together and fades from one to the other at any moment.
+2. **Same tempo and length, different music**. Generate both with the same BPM and `--bars`, and cross-fade over one bar on a bar line.
+
+## Your own melody, played by real-sounding instruments
+The model cannot follow written notes, but it can *re-play* a recording of them. Write the tune as a score, and use it as the starting point:
+```
+sfx music "Genre: Folk, warm acoustic guitar, flute and light strings, cosy village, 96 BPM" --like examples/theme-village.json --loop
+sfx music "Genre: Epic Orchestral, driving strings, brass and taiko drums, battle, 96 BPM" --like examples/theme-battle.json --loop
+```
+`--like` takes a score or any audio file. `--change` decides how much of it survives: 0.4 changes the sound a little, 0.6 (the default) keeps the tune with new instruments, 0.8 starts to write its own. The report says how much of the tune was kept: with the two example scores, 86 % and 70 % at 0.6. Raise `--tries` and keep the take that respects the melody and sounds best.
+
+To write the score, start from a style and rewrite it: `sfx tune village --write-score theme.json`, edit, listen to the sketch with `sfx tune --score theme.json`. You know harmony and melody: use it. `--stems` exports every track of the sketch on its own, all the same length, for games that fade instruments in and out; the sketch is played by simulated instruments and sounds more synthetic than the model.
 
 ## The score
 Plain JSON. Everything is in beats.
@@ -58,9 +82,5 @@ Kits `acoustic`, `synth80`, `electro`, `chip`. Voices: kick snare hat openhat ri
 | Space | I II (lydian), add9 chords | pads, slow glassy notes |
 | 8-bit | I V vi IV, fast arpeggios for chords | human 0, 140-160 |
 
-## Adaptive music
-Export with `--stems` and play all stems in sync from the same start time, changing only volumes:
-calm = pads + arp; moving = + bass + melody; fight = everything. Cross-fade over one or two beats. For a harder switch, compose two scores with the same `bpm`, `bars` and key and swap them on a bar line. Put a `stinger` over the join.
-
 ## Checking
-Claude cannot hear the result. Before delivering: read the melody back note by note against the chords, look at the picture for holes or a wall of sound, check the report's band balance (sub to presence should fall gently, roughly 0, 0, -2, -10, -22 dB), and tell the user it still needs their ears.
+Claude cannot hear the result. Before delivering a score: read the melody back note by note against the chords, look at the picture for holes or a wall of sound, check the report's band balance (sub to presence should fall gently, roughly 0, 0, -2, -10, -22 dB), and tell the user it still needs their ears.
